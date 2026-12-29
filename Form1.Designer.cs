@@ -173,7 +173,7 @@
             this.btnUpdateRecord.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnUpdateRecord.Location = new System.Drawing.Point(763, 414);
             this.btnUpdateRecord.Name = "btnUpdateRecord";
-            this.btnUpdateRecord.Size = new System.Drawing.Size(75, 33);
+            this.btnUpdateRecord.Size = new System.Drawing.Size(115, 33);
             this.btnUpdateRecord.TabIndex = 13;
             this.btnUpdateRecord.Text = "Update Records";
             this.btnUpdateRecord.UseVisualStyleBackColor = true;

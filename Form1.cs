@@ -11,6 +11,9 @@ namespace Assignment_10._3
         public Form1()
         {
             InitializeComponent();
+            btnSubmit.Enabled = false;
+            btnUpdateRecord.Enabled = false;
+            btnDelete.Enabled = false;
         }
 
         private void Form1_Load(object sender, EventArgs e)
@@ -92,8 +95,8 @@ namespace Assignment_10._3
 
         private void dataGridView1_SelectionChanged(object sender, EventArgs e)
         {
-            var car = dataGridView1.CurrentRow == null ? null : dataGridView1.CurrentRow.DataBoundItem as Car;
-            if (car == null || !dataGridView1.CurrentRow.Selected) return;
+            var car = dataGridView1.SelectedRows.Count == 0 ? null : dataGridView1.SelectedRows[0].DataBoundItem as Car;
+            if (car == null) return;
             selectedVin = car.VIN;
             txtVIN.Text = car.VIN.TrimEnd();
             txtMake.Text = car.Make.TrimEnd();
