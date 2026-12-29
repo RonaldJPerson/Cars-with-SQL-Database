@@ -55,6 +55,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="CarInput.cs" />
     <Compile Include="Car.cs">
       <DependentUpon>CarsData.tt</DependentUpon>
     </Compile>
