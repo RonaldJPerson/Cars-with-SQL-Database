@@ -1,65 +1,52 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Assignment_10._3
 {
-    interface ICRUD
+    class CRUD
     {
-        int GetMaxId();
-        void AddRecord(Car cars);
-        void DeleteRecord(Car cars);
-        ICollection<Car> GetAll();
-        Car FindCar(int VIN);
-        void Updaterecord(int VIN, Car cars);
-    }
-
-    class CRUD : ICRUD
-    {
-        CarsEntities entities;
-        public CRUD() 
+        public void AddRecord(Car car)
         {
-        entities = new CarsEntities();
-        }
-        public void AddRecord(Car cars)
-        {
-            entities.Cars.Add(cars);
-            entities.SaveChanges();
+            using (var entities = new CarsEntities())
+            {
+                entities.Cars.Add(car);
+                entities.SaveChanges();
+            }
         }
 
-        public void DeleteRecord(Car cars)
+        public bool DeleteRecord(string vin)
         {
-            entities.Cars.Remove(cars);
-            entities.SaveChanges();
-        }
-
-        public Car FindCar(int VIN)
-        {
-            return entities.Cars.Find(VIN);
+            using (var entities = new CarsEntities())
+            {
+                var car = entities.Cars.Find(vin);
+                if (car == null) return false;
+                entities.Cars.Remove(car);
+                entities.SaveChanges();
+                return true;
+            }
         }
 
         public ICollection<Car> GetAll()
         {
-            return entities.Cars.ToList();
+            using (var entities = new CarsEntities())
+            {
+                return entities.Cars.AsNoTracking().ToList();
+            }
         }
 
-        public int GetMaxId()
+        public bool UpdateRecord(string vin, Car car)
         {
-            throw new NotImplementedException();
-        }
-
-        public void Updaterecord(int VIN, Car cars)
-        {
-            var cartoupdate = entities.Cars.Find(VIN);
-            cartoupdate.VIN= cars.VIN;
-            cartoupdate.Make=cars.Make;
-            cartoupdate.Model=cars.Model;
-            cartoupdate.Year=cars.Year;
-            cartoupdate.Price=cars.Price;
-            entities.SaveChanges();
+            using (var entities = new CarsEntities())
+            {
+                var existing = entities.Cars.Find(vin);
+                if (existing == null) return false;
+                existing.Make = car.Make;
+                existing.Model = car.Model;
+                existing.Year = car.Year;
+                existing.Price = car.Price;
+                entities.SaveChanges();
+                return true;
+            }
         }
     }
 }
-
